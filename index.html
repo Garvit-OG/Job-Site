@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Garvit Verma</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9fc;--ink:#14213d;--mut:#55627d;--line:#d5dcea;--act:#2745c4;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101728;--ink:#e9edf7;--mut:#a3aec8;--line:#2b3655;--act:#8fa6ff;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif}
+.band{height:14px;background:linear-gradient(90deg,#5b2a86,#2745c4,#12a5a0,#6ab023,#f2c200,#e8590c,#a4161a,#3b0a0a)}
+main{max-width:720px;margin:auto;padding:32px 20px}
+h1{font-size:clamp(2.2rem,9vw,4rem);line-height:1.05;margin:0 0 12px}
+h2{margin:44px 0 8px}a{color:var(--act)}p{margin:6px 0}small{color:var(--mut)}
+article{border-top:1px solid var(--line);padding:14px 0}
+input{width:100%;box-sizing:border-box;padding:10px;font:inherit;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px}
+</style></head><body><div class="band"></div><main>
+<h1>Garvit Verma</h1>
+<p>Electronics and Communication Engineering student at BIT Mesra, working on machine learning and image processing.</p>
+<p><a href="resume.pdf">Download my resume</a></p>
+
+<h2>Experience and projects</h2>
+<article><b>Wheat cultivar classification</b><p>B.Tech project classifying wheat cultivars from hyperspectral images.</p></article>
+<article><b>Alzheimer’s classification from fMRI</b><p>SVM and CNN experiments on ADNI resting-state fMRI data, Alzheimer’s vs healthy.</p></article>
+<!-- Add training, internships and skills here by copying an <article> block -->
+
+<h2>Jobs matched to me</h2>
+<small id="status">Loading jobs…</small>
+<p><input id="q" placeholder="Filter by role, company or city" aria-label="Filter jobs"></p>
+<div id="jobs"></div>
+</main><script>
+let all=[];
+const box=document.getElementById('jobs'),q=document.getElementById('q'),st=document.getElementById('status');
+function show(){
+  box.textContent='';
+  const list=all.filter(j=>(j.title+j.company+j.location).toLowerCase().includes(q.value.toLowerCase()));
+  for(const j of list){
+    const a=document.createElement('article'),b=document.createElement('b'),p=document.createElement('p'),l=document.createElement('a');
+    b.textContent=j.title;p.textContent=j.company+', '+j.location;
+    l.textContent='Apply';l.href=/^https?:/.test(j.url)?j.url:'#';l.target='_blank';l.rel='noopener';
+    a.append(b,p,l);box.append(a);
+  }
+  st.textContent=list.length?list.length+' open roles':'No matching roles yet. Add more companies or keywords in fetch_jobs.py.';
+}
+q.oninput=show;
+fetch('jobs.json').then(r=>r.json()).then(d=>{all=d;show()}).catch(()=>st.textContent='No job list yet. Run the “jobs” workflow once on GitHub.');
+</script></body></html>
